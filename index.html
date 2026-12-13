@@ -2,226 +2,352 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deshraj Software Hub</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080e1b;
+ color:white;
+ font-family:Arial,sans-serif
 }
-
-body {
-  background: #080d18;
-  color: white;
-  font-family: Arial, sans-serif;
+header{
+ background:#111e33;
+ padding:22px;
+ text-align:center;
+ border-bottom:2px solid #00d5ff
 }
-
-header {
-  background: #111b2e;
-  padding: 22px 15px;
-  text-align: center;
-  border-bottom: 2px solid #00d4ff;
+header h1{color:#00d5ff}
+nav{text-align:center;padding:15px;background:#142039}
+nav a{color:white;margin:12px;text-decoration:none}
+.container{max-width:1000px;margin:auto;padding:20px}
+input,textarea,select{
+ width:100%;padding:13px;margin:8px 0;
+ background:#17243a;color:white;
+ border:1px solid #344968;border-radius:8px
 }
-
-header h1 {
-  color: #00d4ff;
-  font-size: 25px;
+button,.btn{
+ background:#00c9ed;color:#00121b;
+ padding:12px 20px;border:0;
+ border-radius:7px;font-weight:bold;
+ cursor:pointer;text-decoration:none
 }
-
-header p {
-  color: #aaa;
-  margin-top: 8px;
+.card{
+ background:#142039;padding:18px;
+ border-radius:12px;margin:12px 0;
+ border:1px solid #30425e
 }
-
-nav {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  padding: 15px;
-  background: #101827;
+.card img{
+ width:65px;height:65px;object-fit:contain;
+ border-radius:10px
 }
-
-nav a {
-  color: white;
-  text-decoration: none;
-}
-
-.hero {
-  text-align: center;
-  padding: 45px 15px;
-}
-
-.hero h2 {
-  color: #00d4ff;
-  font-size: 27px;
-}
-
-.hero p {
-  color: #bbb;
-  margin: 15px 0;
-}
-
-.search {
-  width: 90%;
-  max-width: 450px;
-  padding: 14px;
-  border-radius: 25px;
-  border: 1px solid #00d4ff;
-  background: #18243a;
-  color: white;
-  outline: none;
-}
-
-.section-title {
-  text-align: center;
-  margin: 25px;
-  color: #00d4ff;
-}
-
-.container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 18px;
-  padding: 15px;
-}
-
-.card {
-  background: #131f33;
-  padding: 22px;
-  border-radius: 14px;
-  text-align: center;
-  border: 1px solid #263b59;
-}
-
-.icon {
-  font-size: 40px;
-  margin-bottom: 12px;
-}
-
-.card h3 {
-  margin-bottom: 10px;
-}
-
-.card p {
-  color: #aaa;
-  font-size: 14px;
-  margin-bottom: 18px;
-}
-
-.btn {
-  display: inline-block;
-  background: #00bde8;
-  color: #00121c;
-  padding: 11px 22px;
-  border-radius: 7px;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-footer {
-  margin-top: 40px;
-  background: #111b2e;
-  text-align: center;
-  padding: 25px 10px;
-  color: #aaa;
-  line-height: 2;
-}
-
-footer strong {
-  color: #00d4ff;
-}
+.hidden{display:none}
+h2{color:#00d5ff}
+footer{text-align:center;padding:25px;color:#aaa}
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1>🚀 DESHRAJ SOFTWARE HUB</h1>
-  <p>Your Trusted Software Download Center</p>
+<h1>🚀 DESHRAJ SOFTWARE HUB</h1>
+<p>Your Trusted Software Download Center</p>
 </header>
 
 <nav>
-  <a href="#">Home</a>
-  <a href="#apps">Apps</a>
-  <a href="#about">About</a>
+<a href="/">Home</a>
+<a href="/#apps">Apps</a>
+<a href="/admin">Admin Login</a>
 </nav>
 
-<section class="hero">
-  <h2>Welcome to Deshraj Software Hub</h2>
-  <p>Download your favourite apps and software.</p>
+<section id="home" class="container">
+<h2>Welcome to Deshraj Software Hub</h2>
+<p>Download your favourite applications and software.</p>
 
-  <input
-    class="search"
-    type="text"
-    id="search"
-    placeholder="🔍 Search software..."
-    onkeyup="searchApps()"
-  >
+<input id="search" placeholder="Search Apps..." oninput="loadApps()">
+
+<h2 id="apps">Latest Apps</h2>
+<div id="appList">Loading Apps...</div>
 </section>
 
-<h2 class="section-title" id="apps">🔥 Latest Software & Apps</h2>
+<section id="admin" class="container hidden">
 
-<div class="container" id="appList">
+<h2>🔐 Admin Login</h2>
 
-  <div class="card">
-    <div class="icon">📱</div>
-    <h3>Android Apps</h3>
-    <p>Useful Android applications.</p>
-    <a href="#" class="btn">Download</a>
-  </div>
-
-  <div class="card">
-    <div class="icon">🎮</div>
-    <h3>Games</h3>
-    <p>Discover exciting games.</p>
-    <a href="#" class="btn">Download</a>
-  </div>
-
-  <div class="card">
-    <div class="icon">🤖</div>
-    <h3>AI Tools</h3>
-    <p>Explore useful AI tools.</p>
-    <a href="#" class="btn">Explore</a>
-  </div>
-
-  <div class="card">
-    <div class="icon">💻</div>
-    <h3>PC Software</h3>
-    <p>Useful computer software.</p>
-    <a href="#" class="btn">Download</a>
-  </div>
-
+<div id="loginBox">
+<input id="email" type="email" placeholder="Admin Email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p id="loginMessage"></p>
 </div>
 
-<section id="about" class="hero">
-  <h2>About Us</h2>
-  <p>Welcome to Deshraj Software Hub.</p>
-  <p>Owner: Deshraj</p>
-  <p>Developer: Deshraj</p>
+<div id="dashboard" class="hidden">
+
+<h2>Admin Dashboard</h2>
+<p>Welcome Deshraj!</p>
+
+<button onclick="logout()">Logout</button>
+
+<h2>Add New App</h2>
+
+<input id="appName" placeholder="App Name">
+<textarea id="description" placeholder="App Description"></textarea>
+
+<input id="category" placeholder="Category">
+<input id="version" placeholder="Version">
+<input id="icon" placeholder="App Logo URL">
+<input id="download" placeholder="APK Download URL">
+
+<button onclick="saveApp()">Save App</button>
+
+<p id="message"></p>
+
+<h2>Manage Apps</h2>
+<div id="manageApps"></div>
+
+</div>
 </section>
 
 <footer>
-  <strong>DESHRAJ SOFTWARE HUB</strong>
-  <p>Owner & Developer: Deshraj</p>
-  <p>© 2026 All Rights Reserved.</p>
+<h3>DESHRAJ SOFTWARE HUB</h3>
+<p>Owner & Developer: Deshraj</p>
+<p>© 2026 All Rights Reserved</p>
 </footer>
 
 <script>
-function searchApps() {
-  let input = document.getElementById("search")
-    .value.toLowerCase();
+const SUPABASE_URL =
+"https://cbqjiowuzfwxarqjnbdv.supabase.co";
 
-  let cards = document.querySelectorAll(".card");
+const SUPABASE_KEY =
+"PASTE_YOUR_PUBLISHABLE_KEY_HERE";
 
-  cards.forEach(card => {
-    card.style.display =
-      card.innerText.toLowerCase().includes(input)
-      ? "block" : "none";
-  });
+const ADMIN_EMAIL = "chiefminister10@gmail.com";
+
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
+let editingId = null;
+
+const isAdminPage =
+window.location.pathname.replace(/\/+$/, "") === "/admin";
+
+if(isAdminPage){
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("admin").classList.remove("hidden");
+ checkSession();
+}else{
+ loadApps();
+}
+
+async function login(){
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+
+ if(email.toLowerCase() !== ADMIN_EMAIL){
+  document.getElementById("loginMessage").innerText =
+  "Access denied";
+  return;
+ }
+
+ const {data,error} = await db.auth.signInWithPassword({
+  email,password
+ });
+
+ if(error){
+  document.getElementById("loginMessage").innerText =
+  error.message;
+  return;
+ }
+
+ showDashboard();
+}
+
+async function checkSession(){
+ const {data} = await db.auth.getSession();
+
+ if(data.session &&
+ data.session.user.email.toLowerCase() === ADMIN_EMAIL){
+  showDashboard();
+ }
+}
+
+function showDashboard(){
+ document.getElementById("loginBox").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ loadApps();
+}
+
+async function logout(){
+ await db.auth.signOut();
+ location.reload();
+}
+
+async function loadApps(){
+ const {data,error} = await db
+ .from("software_apps")
+ .select("*")
+ .order("created_at",{ascending:false});
+
+ if(error){
+  document.getElementById("appList").innerText =
+  "Unable to load apps.";
+  return;
+ }
+
+ const query = document.getElementById("search")?.value.toLowerCase() || "";
+
+ const filtered = data.filter(app =>
+  (app.name || "").toLowerCase().includes(query) ||
+  (app.category || "").toLowerCase().includes(query)
+ );
+
+ document.getElementById("appList").replaceChildren();
+
+ filtered.forEach(app=>{
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const title = document.createElement("h3");
+  title.textContent = app.name;
+
+  const desc = document.createElement("p");
+  desc.textContent = app.description || "";
+
+  const category = document.createElement("p");
+  category.textContent = "Category: " + (app.category || "Other");
+
+  card.append(title,desc,category);
+
+  if(app.icon_url){
+   const img = document.createElement("img");
+   img.src = app.icon_url;
+   img.alt = app.name;
+   card.prepend(img);
+  }
+
+  if(app.download_url){
+   const link = document.createElement("a");
+   link.href = app.download_url;
+   link.target = "_blank";
+   link.rel = "noopener noreferrer";
+   link.className = "btn";
+   link.textContent = "Download";
+   card.append(link);
+  }
+
+  document.getElementById("appList").append(card);
+ });
+
+ if(isAdminPage) showManageApps(data);
+}
+
+async function saveApp(){
+ const {data} = await db.auth.getUser();
+
+ if(!data.user || data.user.email.toLowerCase() !== ADMIN_EMAIL){
+  alert("Admin login required");
+  return;
+ }
+
+ const app = {
+  name:document.getElementById("appName").value.trim(),
+  description:document.getElementById("description").value.trim(),
+  category:document.getElementById("category").value.trim(),
+  version:document.getElementById("version").value.trim(),
+  icon_url:document.getElementById("icon").value.trim(),
+  download_url:document.getElementById("download").value.trim()
+ };
+
+ if(!app.name){
+  alert("Enter App Name");
+  return;
+ }
+
+ let result;
+
+ if(editingId){
+  result = await db.from("software_apps")
+   .update(app).eq("id",editingId);
+ }else{
+  result = await db.from("software_apps").insert(app);
+ }
+
+ if(result.error){
+  document.getElementById("message").innerText =
+  result.error.message;
+  return;
+ }
+
+ editingId = null;
+ document.querySelectorAll("#dashboard input, #dashboard textarea")
+ .forEach(el=>el.value="");
+
+ document.getElementById("message").innerText =
+ "App saved successfully!";
+
+ loadApps();
+}
+
+function showManageApps(apps){
+ const box = document.getElementById("manageApps");
+ box.replaceChildren();
+
+ apps.forEach(app=>{
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const title = document.createElement("b");
+  title.textContent = app.name;
+
+  const edit = document.createElement("button");
+  edit.textContent = "Edit";
+  edit.onclick = ()=>{
+   editingId = app.id;
+   document.getElementById("appName").value = app.name || "";
+   document.getElementById("description").value = app.description || "";
+   document.getElementById("category").value = app.category || "";
+   document.getElementById("version").value = app.version || "";
+   document.getElementById("icon").value = app.icon_url || "";
+   document.getElementById("download").value = app.download_url || "";
+   window.scrollTo(0,0);
+  };
+
+  const del = document.createElement("button");
+  del.textContent = "Delete";
+  del.style.background = "#ff5555";
+  del.onclick = ()=>deleteApp(app.id);
+
+  card.append(title,document.createElement("br"),edit,del);
+  box.append(card);
+ });
+}
+
+async function deleteApp(id){
+ if(!confirm("Delete this app?")) return;
+
+ const {data} = await db.auth.getUser();
+
+ if(!data.user || data.user.email.toLowerCase() !== ADMIN_EMAIL){
+  alert("Admin login required");
+  return;
+ }
+
+ const {error} = await db.from("software_apps").delete().eq("id",id);
+
+ if(error){
+  alert(error.message);
+  return;
+ }
+
+ loadApps();
 }
 </script>
 
 </body>
-</html>
+  </html>
