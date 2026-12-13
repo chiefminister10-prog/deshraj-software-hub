@@ -220,32 +220,36 @@ async function loadApps() {
   renderPublicApps();
   if (isAdminPage && !$("dashboard").classList.contains("hidden")) showManageApps(allApps);
 }
-
+function renderPublicApps() {
   const categoryFilter = $("categoryFilter");
   const selectedCategory = categoryFilter.value;
   const box = $("appList");
+
   if (!box) return;
+
   const query = ($("search")?.value || "").trim().toLowerCase();
-    const filtered = allApps.filter(app =>
-    (!selectedCategory || (app.category || "").toLowerCase() === selectedCategory) &&
+
+  const filtered = allApps.filter(app =>
+    (!selectedCategory ||
+      (app.category || "").trim().toLowerCase() === selectedCategory) &&
     (
       (app.name || "").toLowerCase().includes(query) ||
       (app.category || "").toLowerCase().includes(query) ||
       (app.description || "").toLowerCase().includes(query)
     )
   );
-    (app.name || "").toLowerCase().includes(query) ||
-    (app.category || "").toLowerCase().includes(query) ||
-    (app.description || "").toLowerCase().includes(query)
-  );
+
   box.replaceChildren();
+
   if (!filtered.length) {
     box.textContent = "No apps found.";
     return;
   }
+
   filtered.forEach(app => {
     const card = document.createElement("div");
     card.className = "card";
+
     if (app.icon_url) {
       const img = document.createElement("img");
       img.src = app.icon_url;
@@ -253,16 +257,22 @@ async function loadApps() {
       img.loading = "lazy";
       card.append(img);
     }
+
     const title = document.createElement("h3");
     title.textContent = app.name || "Untitled App";
+
     const desc = document.createElement("p");
     desc.textContent = app.description || "";
+
     const category = document.createElement("p");
     category.textContent = "Category: " + (app.category || "Other");
+
     const version = document.createElement("p");
     version.textContent = "Version: " + (app.version || "Not specified");
+
     card.append(title, desc, category, version);
-        const count = document.createElement("p");
+
+    const count = document.createElement("p");
     count.className = "muted";
     count.textContent = "Downloads: " + (app.download_count || 0);
     card.append(count);
@@ -291,9 +301,10 @@ async function loadApps() {
 
       card.append(link);
     }
+
     box.append(card);
   });
-}
+  }
 
 function safeFileName(name) {
   return name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g, "_").replace(/_+/g, "_").slice(-100) || "file";
