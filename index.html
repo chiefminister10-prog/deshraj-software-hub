@@ -4,350 +4,445 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deshraj Software Hub</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#080e1b;
- color:white;
- font-family:Arial,sans-serif
-}
-header{
- background:#111e33;
- padding:22px;
- text-align:center;
- border-bottom:2px solid #00d5ff
-}
+body{margin:0;background:#080e1b;color:white;font-family:Arial,sans-serif}
+header{background:#111e33;padding:22px;text-align:center;border-bottom:2px solid #00d5ff}
 header h1{color:#00d5ff}
 nav{text-align:center;padding:15px;background:#142039}
 nav a{color:white;margin:12px;text-decoration:none}
 .container{max-width:1000px;margin:auto;padding:20px}
-input,textarea,select{
- width:100%;padding:13px;margin:8px 0;
- background:#17243a;color:white;
- border:1px solid #344968;border-radius:8px
-}
-button,.btn{
- background:#00c9ed;color:#00121b;
- padding:12px 20px;border:0;
- border-radius:7px;font-weight:bold;
- cursor:pointer;text-decoration:none
-}
-.card{
- background:#142039;padding:18px;
- border-radius:12px;margin:12px 0;
- border:1px solid #30425e
-}
-.card img{
- width:65px;height:65px;object-fit:contain;
- border-radius:10px
-}
-.hidden{display:none}
+input,textarea,select{width:100%;padding:13px;margin:8px 0;background:#17243a;color:white;border:1px solid #344968;border-radius:8px}
+button,.btn{display:inline-block;background:#00c9ed;color:#00121b;padding:12px 20px;border:0;border-radius:7px;font-weight:bold;cursor:pointer;text-decoration:none;margin:5px 5px 5px 0}
+button:disabled{opacity:.55;cursor:not-allowed}
+.card{background:#142039;padding:18px;border-radius:12px;margin:12px 0;border:1px solid #30425e}
+.card img{width:65px;height:65px;object-fit:contain;border-radius:10px}
+.hidden{display:none!important}
 h2{color:#00d5ff}
 footer{text-align:center;padding:25px;color:#aaa}
+.muted{color:#b8c5d8;font-size:14px}
+.status{white-space:pre-wrap;color:#9fe8ff}
+.danger{background:#ff5555;color:#fff}
+.secondary{background:#344968;color:#fff}
+.preview{max-width:100px;max-height:100px;object-fit:contain;display:block;margin:8px 0}
 </style>
 </head>
-
 <body>
-
 <header>
 <h1>🚀 DESHRAJ SOFTWARE HUB</h1>
 <p>Your Trusted Software Download Center</p>
 </header>
-
 <nav>
-<a href="/">Home</a>
-<a href="/#apps">Apps</a>
-<a href="/admin">Admin Login</a>
+<a href="/">Home</a><a href="/#apps">Apps</a><a href="/admin">Admin Login</a>
 </nav>
 
 <section id="home" class="container">
 <h2>Welcome to Deshraj Software Hub</h2>
 <p>Download your favourite applications and software.</p>
-
-<input id="search" placeholder="Search Apps..." oninput="loadApps()">
-
+<input id="search" placeholder="Search Apps..." autocomplete="off">
 <h2 id="apps">Latest Apps</h2>
 <div id="appList">Loading Apps...</div>
 </section>
 
 <section id="admin" class="container hidden">
-
 <h2>🔐 Admin Login</h2>
-
 <div id="loginBox">
-<input id="email" type="email" placeholder="Admin Email">
-<input id="password" type="password" placeholder="Password">
-<button onclick="login()">Login</button>
-<p id="loginMessage"></p>
+<input id="email" type="email" placeholder="Admin Email" autocomplete="username">
+<input id="password" type="password" placeholder="Password" autocomplete="current-password">
+<button id="loginBtn" onclick="login()">Login</button>
+<p id="loginMessage" class="status"></p>
 </div>
 
 <div id="dashboard" class="hidden">
-
 <h2>Admin Dashboard</h2>
 <p>Welcome Deshraj!</p>
+<button class="secondary" onclick="logout()">Logout</button>
 
-<button onclick="logout()">Logout</button>
-
-<h2>Add New App</h2>
-
+<h2 id="formTitle">Add New App</h2>
 <input id="appName" placeholder="App Name">
 <textarea id="description" placeholder="App Description"></textarea>
-
 <input id="category" placeholder="Category">
 <input id="version" placeholder="Version">
-<input id="icon" placeholder="App Logo URL">
-<input id="download" placeholder="APK Download URL">
 
-<button onclick="saveApp()">Save App</button>
+<label for="logoFile">App Logo (image, maximum 5 MB)</label>
+<input id="logoFile" type="file" accept="image/*">
+<img id="logoPreview" class="preview hidden" alt="Logo preview">
+<p class="muted" id="currentLogoText"></p>
 
-<p id="message"></p>
+<label for="apkFile">APK File (maximum 50 MB)</label>
+<input id="apkFile" type="file" accept=".apk,application/vnd.android.package-archive,application/octet-stream">
+<p class="muted" id="currentApkText"></p>
+<p class="muted">Choose a new file only when you want to replace the existing file. You can also paste existing public URLs below.</p>
+
+<details>
+<summary>Advanced: use existing public URLs instead of uploading</summary>
+<input id="icon" type="url" placeholder="Existing App Logo URL (optional)">
+<input id="download" type="url" placeholder="Existing APK Download URL (optional)">
+</details>
+
+<button id="saveBtn" onclick="saveApp()">Save App</button>
+<button id="cancelEditBtn" class="secondary hidden" onclick="resetForm()">Cancel Edit</button>
+<p id="message" class="status"></p>
 
 <h2>Manage Apps</h2>
-<div id="manageApps"></div>
-
+<div id="manageApps">Loading...</div>
 </div>
 </section>
 
 <footer>
 <h3>DESHRAJ SOFTWARE HUB</h3>
-<p>Owner & Developer: Deshraj</p>
+<p>Owner &amp; Developer: Deshraj</p>
 <p>© 2026 All Rights Reserved</p>
 </footer>
 
 <script>
-const SUPABASE_URL =
-"https://cbqjiowuzfwxarqjnbdv.supabase.co";
+"use strict";
 
-const SUPABASE_KEY =
-"sb_publishable_SNwW8K-ZuiHFZKK0f9vDXg_P8gb89kd";
-
+/*
+  IMPORTANT:
+  Replace SUPABASE_KEY with the project's actual anon/publishable key
+  from Supabase Dashboard > Project Settings > API.
+  Never put a service_role/secret key in browser code.
+*/
+const SUPABASE_URL = "https://cbqjiowuzfwxarqjnbdv.supabase.co";
+const SUPABASE_KEY = "sb_publishable_SNwW8K-ZuiHFZKK0f9vDXg_P8gb89kd";
 const ADMIN_EMAIL = "chiefminister10@gmail.com";
 
-const db = window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_KEY
-);
-
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const APK_BUCKET = "app-apks";
+const LOGO_BUCKET = "app-logos";
+const APK_MAX = 50 * 1024 * 1024;
+const LOGO_MAX = 5 * 1024 * 1024;
 let editingId = null;
+let currentEditApp = null;
+let allApps = [];
 
-const isAdminPage =
-window.location.pathname.replace(/\/+$/, "") === "/admin";
+const isAdminPage = window.location.pathname.replace(/\/+$/, "") === "/admin";
+const $ = id => document.getElementById(id);
+const setText = (id, value) => { $(id).textContent = value || ""; };
 
-if(isAdminPage){
- document.getElementById("home").classList.add("hidden");
- document.getElementById("admin").classList.remove("hidden");
- checkSession();
-}else{
- loadApps();
+if (isAdminPage) {
+  $("home").classList.add("hidden");
+  $("admin").classList.remove("hidden");
+  checkSession();
+} else {
+  loadApps();
+}
+$("search").addEventListener("input", renderPublicApps);
+$("logoFile").addEventListener("change", previewLogo);
+
+function isAuthorizedUser(user) {
+  return !!user && (user.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase();
 }
 
-async function login(){
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
-
- if(email.toLowerCase() !== ADMIN_EMAIL){
-  document.getElementById("loginMessage").innerText =
-  "Access denied";
-  return;
- }
-
- const {data,error} = await db.auth.signInWithPassword({
-  email,password
- });
-
- if(error){
-  document.getElementById("loginMessage").innerText =
-  error.message;
-  return;
- }
-
- showDashboard();
-}
-
-async function checkSession(){
- const {data} = await db.auth.getSession();
-
- if(data.session &&
- data.session.user.email.toLowerCase() === ADMIN_EMAIL){
+async function login() {
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  if (email.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+    setText("loginMessage", "Access denied: this email is not the configured admin.");
+    return;
+  }
+  $("loginBtn").disabled = true;
+  setText("loginMessage", "Signing in...");
+  const { data, error } = await db.auth.signInWithPassword({ email, password });
+  $("loginBtn").disabled = false;
+  if (error) {
+    setText("loginMessage", error.message);
+    return;
+  }
+  if (!isAuthorizedUser(data.user)) {
+    await db.auth.signOut();
+    setText("loginMessage", "Access denied.");
+    return;
+  }
   showDashboard();
- }
 }
 
-function showDashboard(){
- document.getElementById("loginBox").classList.add("hidden");
- document.getElementById("dashboard").classList.remove("hidden");
- loadApps();
+async function checkSession() {
+  const { data, error } = await db.auth.getSession();
+  if (error) {
+    setText("loginMessage", error.message);
+    return;
+  }
+  if (data.session && isAuthorizedUser(data.session.user)) showDashboard();
 }
 
-async function logout(){
- await db.auth.signOut();
- location.reload();
+function showDashboard() {
+  $("loginBox").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  loadApps();
 }
 
-async function loadApps(){
- const {data,error} = await db
- .from("software_apps")
- .select("*")
- .order("created_at",{ascending:false});
+async function requireAdmin() {
+  const { data, error } = await db.auth.getUser();
+  if (error || !isAuthorizedUser(data.user)) {
+    alert("Admin login required. Please sign in again.");
+    return false;
+  }
+  return true;
+}
 
- if(error){
-  document.getElementById("appList").innerText =
-  "Unable to load apps.";
-  return;
- }
+async function logout() {
+  await db.auth.signOut();
+  location.reload();
+}
 
- const query = document.getElementById("search")?.value.toLowerCase() || "";
+async function loadApps() {
+  const { data, error } = await db.from("software_apps").select("*").order("created_at", { ascending: false });
+  if (error) {
+    if (!$("appList").classList.contains("hidden")) setText("appList", "Unable to load apps: " + error.message);
+    if (isAdminPage) setText("manageApps", "Unable to load apps: " + error.message);
+    return;
+  }
+  allApps = data || [];
+  renderPublicApps();
+  if (isAdminPage && !$("dashboard").classList.contains("hidden")) showManageApps(allApps);
+}
 
- const filtered = data.filter(app =>
-  (app.name || "").toLowerCase().includes(query) ||
-  (app.category || "").toLowerCase().includes(query)
- );
+function renderPublicApps() {
+  const box = $("appList");
+  if (!box) return;
+  const query = ($("search")?.value || "").trim().toLowerCase();
+  const filtered = allApps.filter(app =>
+    (app.name || "").toLowerCase().includes(query) ||
+    (app.category || "").toLowerCase().includes(query) ||
+    (app.description || "").toLowerCase().includes(query)
+  );
+  box.replaceChildren();
+  if (!filtered.length) {
+    box.textContent = "No apps found.";
+    return;
+  }
+  filtered.forEach(app => {
+    const card = document.createElement("div");
+    card.className = "card";
+    if (app.icon_url) {
+      const img = document.createElement("img");
+      img.src = app.icon_url;
+      img.alt = (app.name || "App") + " logo";
+      img.loading = "lazy";
+      card.append(img);
+    }
+    const title = document.createElement("h3");
+    title.textContent = app.name || "Untitled App";
+    const desc = document.createElement("p");
+    desc.textContent = app.description || "";
+    const category = document.createElement("p");
+    category.textContent = "Category: " + (app.category || "Other");
+    const version = document.createElement("p");
+    version.textContent = "Version: " + (app.version || "Not specified");
+    card.append(title, desc, category, version);
+    if (app.download_url) {
+      const link = document.createElement("a");
+      link.href = app.download_url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.className = "btn";
+      link.textContent = "Download";
+      card.append(link);
+    }
+    box.append(card);
+  });
+}
 
- document.getElementById("appList").replaceChildren();
+function safeFileName(name) {
+  return name.normalize("NFKD").replace(/[^a-zA-Z0-9._-]/g, "_").replace(/_+/g, "_").slice(-100) || "file";
+}
 
- filtered.forEach(app=>{
-  const card = document.createElement("div");
-  card.className = "card";
+function previewLogo() {
+  const file = $("logoFile").files[0];
+  const preview = $("logoPreview");
+  if (!file) {
+    preview.classList.add("hidden");
+    preview.removeAttribute("src");
+    return;
+  }
+  if (!file.type.startsWith("image/")) {
+    alert("Please choose an image file for the logo.");
+    $("logoFile").value = "";
+    preview.classList.add("hidden");
+    return;
+  }
+  if (file.size > LOGO_MAX) {
+    alert("Logo must be 5 MB or smaller.");
+    $("logoFile").value = "";
+    preview.classList.add("hidden");
+    return;
+  }
+  preview.src = URL.createObjectURL(file);
+  preview.classList.remove("hidden");
+}
 
-  const title = document.createElement("h3");
-  title.textContent = app.name;
+async function uploadFile(bucket, file, maxBytes, allowed) {
+  if (!file) return null;
+  if (file.size > maxBytes) throw new Error("File is too large. Maximum allowed: " + (maxBytes / 1024 / 1024) + " MB.");
+  if (allowed === "apk" && !file.name.toLowerCase().endsWith(".apk")) throw new Error("Please select a .apk file.");
+  if (allowed === "image" && !file.type.startsWith("image/")) throw new Error("Please select a valid image file.");
+  const { data: userData, error: userError } = await db.auth.getUser();
+  if (userError || !isAuthorizedUser(userData.user)) throw new Error("Admin login required.");
+  const path = userData.user.id + "/" + crypto.randomUUID() + "-" + safeFileName(file.name);
+  const { error } = await db.storage.from(bucket).upload(path, file, {
+    cacheControl: "3600",
+    upsert: false,
+    contentType: file.type || "application/octet-stream"
+  });
+  if (error) throw error;
+  const { data } = db.storage.from(bucket).getPublicUrl(path);
+  return { url: data.publicUrl, bucket, path };
+}
 
-  const desc = document.createElement("p");
-  desc.textContent = app.description || "";
+function getStorageObject(url, bucket) {
+  if (!url) return null;
+  try {
+    const parsed = new URL(url);
+    const marker = "/storage/v1/object/public/" + bucket + "/";
+    const index = parsed.pathname.indexOf(marker);
+    if (index < 0) return null;
+    return decodeURIComponent(parsed.pathname.slice(index + marker.length));
+  } catch (_) {
+    return null;
+  }
+}
 
-  const category = document.createElement("p");
-  category.textContent = "Category: " + (app.category || "Other");
+async function removeManagedFile(url, bucket) {
+  const path = getStorageObject(url, bucket);
+  if (!path) return;
+  const { error } = await db.storage.from(bucket).remove([path]);
+  if (error) throw error;
+}
 
-  card.append(title,desc,category);
-
-  if(app.icon_url){
-   const img = document.createElement("img");
-   img.src = app.icon_url;
-   img.alt = app.name;
-   card.prepend(img);
+async function saveApp() {
+  if (!await requireAdmin()) return;
+  const name = $("appName").value.trim();
+  if (!name) {
+    alert("Enter App Name.");
+    return;
   }
 
-  if(app.download_url){
-   const link = document.createElement("a");
-   link.href = app.download_url;
-   link.target = "_blank";
-   link.rel = "noopener noreferrer";
-   link.className = "btn";
-   link.textContent = "Download";
-   card.append(link);
+  const apkFile = $("apkFile").files[0];
+  const logoFile = $("logoFile").files[0];
+  $("saveBtn").disabled = true;
+  setText("message", "Saving app and uploading selected files...");
+
+  let uploadedLogo = null;
+  let uploadedApk = null;
+  try {
+    if (logoFile) uploadedLogo = await uploadFile(LOGO_BUCKET, logoFile, LOGO_MAX, "image");
+    if (apkFile) uploadedApk = await uploadFile(APK_BUCKET, apkFile, APK_MAX, "apk");
+
+    const app = {
+      name,
+      description: $("description").value.trim(),
+      category: $("category").value.trim(),
+      version: $("version").value.trim(),
+      icon_url: uploadedLogo?.url || $("icon").value.trim() || currentEditApp?.icon_url || null,
+      download_url: uploadedApk?.url || $("download").value.trim() || currentEditApp?.download_url || null
+    };
+
+    let result;
+    if (editingId) {
+      result = await db.from("software_apps").update(app).eq("id", editingId);
+    } else {
+      result = await db.from("software_apps").insert(app);
+    }
+    if (result.error) throw result.error;
+
+    // Remove previous managed objects only after the database update succeeds.
+    if (currentEditApp && uploadedLogo && currentEditApp.icon_url) {
+      try { await removeManagedFile(currentEditApp.icon_url, LOGO_BUCKET); }
+      catch (e) { console.warn("Old logo cleanup failed:", e); }
+    }
+    if (currentEditApp && uploadedApk && currentEditApp.download_url) {
+      try { await removeManagedFile(currentEditApp.download_url, APK_BUCKET); }
+      catch (e) { console.warn("Old APK cleanup failed:", e); }
+    }
+
+    setText("message", editingId ? "App updated successfully!" : "App added successfully!");
+    resetForm();
+    await loadApps();
+  } catch (error) {
+    // Clean up any newly uploaded files if saving the database row failed.
+    if (uploadedLogo) { try { await db.storage.from(LOGO_BUCKET).remove([uploadedLogo.path]); } catch (_) {} }
+    if (uploadedApk) { try { await db.storage.from(APK_BUCKET).remove([uploadedApk.path]); } catch (_) {} }
+    setText("message", "Error: " + (error.message || String(error)));
+  } finally {
+    $("saveBtn").disabled = false;
+  }
+}
+
+function resetForm() {
+  editingId = null;
+  currentEditApp = null;
+  ["appName","description","category","version","icon","download","logoFile","apkFile"].forEach(id => $(id).value = "");
+  $("logoPreview").classList.add("hidden");
+  $("logoPreview").removeAttribute("src");
+  setText("currentLogoText", "");
+  setText("currentApkText", "");
+  setText("formTitle", "Add New App");
+  $("saveBtn").textContent = "Save App";
+  $("cancelEditBtn").classList.add("hidden");
+}
+
+function showManageApps(apps) {
+  const box = $("manageApps");
+  box.replaceChildren();
+  if (!apps.length) {
+    box.textContent = "No apps added yet.";
+    return;
+  }
+  apps.forEach(app => {
+    const card = document.createElement("div");
+    card.className = "card";
+    const title = document.createElement("b");
+    title.textContent = app.name || "Untitled App";
+    const edit = document.createElement("button");
+    edit.textContent = "Edit";
+    edit.onclick = () => {
+      editingId = app.id;
+      currentEditApp = app;
+      $("appName").value = app.name || "";
+      $("description").value = app.description || "";
+      $("category").value = app.category || "";
+      $("version").value = app.version || "";
+      $("icon").value = app.icon_url || "";
+      $("download").value = app.download_url || "";
+      setText("currentLogoText", app.icon_url ? "Current logo is set. Select a new logo to replace it." : "No logo currently set.");
+      setText("currentApkText", app.download_url ? "Current download link is set. Select a new APK to replace it." : "No APK currently set.");
+      $("formTitle").textContent = "Edit App";
+      $("saveBtn").textContent = "Update App";
+      $("cancelEditBtn").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    const del = document.createElement("button");
+    del.textContent = "Delete";
+    del.className = "danger";
+    del.onclick = () => deleteApp(app);
+    card.append(title, document.createElement("br"), edit, del);
+    box.append(card);
+  });
+}
+
+async function deleteApp(app) {
+  if (!await requireAdmin()) return;
+  if (!confirm('Delete "' + (app.name || "this app") + '"? This will also try to delete its uploaded logo and APK.')) return;
+
+  const { error } = await db.from("software_apps").delete().eq("id", app.id);
+  if (error) {
+    alert("Could not delete app: " + error.message);
+    return;
   }
 
-  document.getElementById("appList").append(card);
- });
+  const cleanupErrors = [];
+  try { await removeManagedFile(app.icon_url, LOGO_BUCKET); } catch (e) { cleanupErrors.push("logo: " + e.message); }
+  try { await removeManagedFile(app.download_url, APK_BUCKET); } catch (e) { cleanupErrors.push("APK: " + e.message); }
 
- if(isAdminPage) showManageApps(data);
-}
-
-async function saveApp(){
- const {data} = await db.auth.getUser();
-
- if(!data.user || data.user.email.toLowerCase() !== ADMIN_EMAIL){
-  alert("Admin login required");
-  return;
- }
-
- const app = {
-  name:document.getElementById("appName").value.trim(),
-  description:document.getElementById("description").value.trim(),
-  category:document.getElementById("category").value.trim(),
-  version:document.getElementById("version").value.trim(),
-  icon_url:document.getElementById("icon").value.trim(),
-  download_url:document.getElementById("download").value.trim()
- };
-
- if(!app.name){
-  alert("Enter App Name");
-  return;
- }
-
- let result;
-
- if(editingId){
-  result = await db.from("software_apps")
-   .update(app).eq("id",editingId);
- }else{
-  result = await db.from("software_apps").insert(app);
- }
-
- if(result.error){
-  document.getElementById("message").innerText =
-  result.error.message;
-  return;
- }
-
- editingId = null;
- document.querySelectorAll("#dashboard input, #dashboard textarea")
- .forEach(el=>el.value="");
-
- document.getElementById("message").innerText =
- "App saved successfully!";
-
- loadApps();
-}
-
-function showManageApps(apps){
- const box = document.getElementById("manageApps");
- box.replaceChildren();
-
- apps.forEach(app=>{
-  const card = document.createElement("div");
-  card.className = "card";
-
-  const title = document.createElement("b");
-  title.textContent = app.name;
-
-  const edit = document.createElement("button");
-  edit.textContent = "Edit";
-  edit.onclick = ()=>{
-   editingId = app.id;
-   document.getElementById("appName").value = app.name || "";
-   document.getElementById("description").value = app.description || "";
-   document.getElementById("category").value = app.category || "";
-   document.getElementById("version").value = app.version || "";
-   document.getElementById("icon").value = app.icon_url || "";
-   document.getElementById("download").value = app.download_url || "";
-   window.scrollTo(0,0);
-  };
-
-  const del = document.createElement("button");
-  del.textContent = "Delete";
-  del.style.background = "#ff5555";
-  del.onclick = ()=>deleteApp(app.id);
-
-  card.append(title,document.createElement("br"),edit,del);
-  box.append(card);
- });
-}
-
-async function deleteApp(id){
- if(!confirm("Delete this app?")) return;
-
- const {data} = await db.auth.getUser();
-
- if(!data.user || data.user.email.toLowerCase() !== ADMIN_EMAIL){
-  alert("Admin login required");
-  return;
- }
-
- const {error} = await db.from("software_apps").delete().eq("id",id);
-
- if(error){
-  alert(error.message);
-  return;
- }
-
- loadApps();
+  if (editingId === app.id) resetForm();
+  await loadApps();
+  alert(cleanupErrors.length
+    ? "App record deleted. Some Storage files could not be deleted: " + cleanupErrors.join("; ")
+    : "App and its managed Storage files deleted successfully.");
 }
 </script>
-
 </body>
-  </html>
+</html>
