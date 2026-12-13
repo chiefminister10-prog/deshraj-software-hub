@@ -233,6 +233,11 @@ function renderPublicApps() {
     const version = document.createElement("p");
     version.textContent = "Version: " + (app.version || "Not specified");
     card.append(title, desc, category, version);
+        const count = document.createElement("p");
+    count.className = "muted";
+    count.textContent = "Downloads: " + (app.download_count || 0);
+    card.append(count);
+
     if (app.download_url) {
       const link = document.createElement("a");
       link.href = app.download_url;
@@ -240,6 +245,21 @@ function renderPublicApps() {
       link.rel = "noopener noreferrer";
       link.className = "btn";
       link.textContent = "Download";
+
+      link.addEventListener("click", () => {
+        db.rpc("increment_download_count", {
+          p_app_id: app.id
+        }).then(({ error }) => {
+          if (error) {
+            console.error("Download counter error:", error);
+            return;
+          }
+
+          app.download_count = (app.download_count || 0) + 1;
+          count.textContent = "Downloads: " + app.download_count;
+        });
+      });
+
       card.append(link);
     }
     box.append(card);
