@@ -198,6 +198,23 @@ async function loadApps() {
     return;
   }
   allApps = data || [];
+    const categoryFilter = $("categoryFilter");
+  const selectedCategory = categoryFilter.value;
+
+  const categories = [...new Set(
+    allApps.map(app => (app.category || "").trim()).filter(Boolean)
+  )];
+
+  categoryFilter.innerHTML = '<option value="">All Categories</option>';
+
+  categories.forEach(category => {
+    const option = document.createElement("option");
+    option.value = category.toLowerCase();
+    option.textContent = category;
+    categoryFilter.append(option);
+  });
+
+  categoryFilter.value = selectedCategory;
   renderPublicApps();
   if (isAdminPage && !$("dashboard").classList.contains("hidden")) showManageApps(allApps);
 }
