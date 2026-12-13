@@ -202,11 +202,19 @@ async function loadApps() {
   if (isAdminPage && !$("dashboard").classList.contains("hidden")) showManageApps(allApps);
 }
 
-function renderPublicApps() {
+  const categoryFilter = $("categoryFilter");
+  const selectedCategory = categoryFilter.value;
   const box = $("appList");
   if (!box) return;
   const query = ($("search")?.value || "").trim().toLowerCase();
-  const filtered = allApps.filter(app =>
+    const filtered = allApps.filter(app =>
+    (!selectedCategory || (app.category || "").toLowerCase() === selectedCategory) &&
+    (
+      (app.name || "").toLowerCase().includes(query) ||
+      (app.category || "").toLowerCase().includes(query) ||
+      (app.description || "").toLowerCase().includes(query)
+    )
+  );
     (app.name || "").toLowerCase().includes(query) ||
     (app.category || "").toLowerCase().includes(query) ||
     (app.description || "").toLowerCase().includes(query)
