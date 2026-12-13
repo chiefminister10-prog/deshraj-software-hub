@@ -132,6 +132,7 @@ if (isAdminPage) {
   loadApps();
 }
 $("search").addEventListener("input", renderPublicApps);
+  $("categoryFilter").addEventListener("change", renderPublicApps);
 $("logoFile").addEventListener("change", previewLogo);
 
 function isAuthorizedUser(user) {
