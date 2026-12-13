@@ -1,1 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deshraj Software Hub</title>
 
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080d18;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #111b2e;
+  padding: 22px 15px;
+  text-align: center;
+  border-bottom: 2px solid #00d4ff;
+}
+
+header h1 {
+  color: #00d4ff;
+  font-size: 25px;
+}
+
+header p {
+  color: #aaa;
+  margin-top: 8px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 15px;
+  background: #101827;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+.hero {
+  text-align: center;
+  padding: 45px 15px;
+}
+
+.hero h2 {
+  color: #00d4ff;
+  font-size: 27px;
+}
+
+.hero p {
+  color: #bbb;
+  margin: 15px 0;
+}
+
+.search {
+  width: 90%;
+  max-width: 450px;
+  padding: 14px;
+  border-radius: 25px;
+  border: 1px solid #00d4ff;
+  background: #18243a;
+  color: white;
+  outline: none;
+}
+
+.section-title {
+  text-align: center;
+  margin: 25px;
+  color: #00d4ff;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px;
+  padding: 15px;
+}
+
+.card {
+  background: #131f33;
+  padding: 22px;
+  border-radius: 14px;
+  text-align: center;
+  border: 1px solid #263b59;
+}
+
+.icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #aaa;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.btn {
+  display: inline-block;
+  background: #00bde8;
+  color: #00121c;
+  padding: 11px 22px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+footer {
+  margin-top: 40px;
+  background: #111b2e;
+  text-align: center;
+  padding: 25px 10px;
+  color: #aaa;
+  line-height: 2;
+}
+
+footer strong {
+  color: #00d4ff;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🚀 DESHRAJ SOFTWARE HUB</h1>
+  <p>Your Trusted Software Download Center</p>
+</header>
+
+<nav>
+  <a href="#">Home</a>
+  <a href="#apps">Apps</a>
+  <a href="#about">About</a>
+</nav>
+
+<section class="hero">
+  <h2>Welcome to Deshraj Software Hub</h2>
+  <p>Download your favourite apps and software.</p>
+
+  <input
+    class="search"
+    type="text"
+    id="search"
+    placeholder="🔍 Search software..."
+    onkeyup="searchApps()"
+  >
+</section>
+
+<h2 class="section-title" id="apps">🔥 Latest Software & Apps</h2>
+
+<div class="container" id="appList">
+
+  <div class="card">
+    <div class="icon">📱</div>
+    <h3>Android Apps</h3>
+    <p>Useful Android applications.</p>
+    <a href="#" class="btn">Download</a>
+  </div>
+
+  <div class="card">
+    <div class="icon">🎮</div>
+    <h3>Games</h3>
+    <p>Discover exciting games.</p>
+    <a href="#" class="btn">Download</a>
+  </div>
+
+  <div class="card">
+    <div class="icon">🤖</div>
+    <h3>AI Tools</h3>
+    <p>Explore useful AI tools.</p>
+    <a href="#" class="btn">Explore</a>
+  </div>
+
+  <div class="card">
+    <div class="icon">💻</div>
+    <h3>PC Software</h3>
+    <p>Useful computer software.</p>
+    <a href="#" class="btn">Download</a>
+  </div>
+
+</div>
+
+<section id="about" class="hero">
+  <h2>About Us</h2>
+  <p>Welcome to Deshraj Software Hub.</p>
+  <p>Owner: Deshraj</p>
+  <p>Developer: Deshraj</p>
+</section>
+
+<footer>
+  <strong>DESHRAJ SOFTWARE HUB</strong>
+  <p>Owner & Developer: Deshraj</p>
+  <p>© 2026 All Rights Reserved.</p>
+</footer>
+
+<script>
+function searchApps() {
+  let input = document.getElementById("search")
+    .value.toLowerCase();
+
+  let cards = document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+    card.style.display =
+      card.innerText.toLowerCase().includes(input)
+      ? "block" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
