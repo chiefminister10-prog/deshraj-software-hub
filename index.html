@@ -278,32 +278,36 @@ alt="Deshraj Profile Photo">
 <p>Owner &amp; Developer: Deshraj</p>
 <p>© 2026 All Rights Reserved</p>
 </footer>
+  
+  <script>
+"use strict";
 
 function applyTheme(theme) {
   const button = document.getElementById("themeToggle");
 
-  if (theme === "light") {
-    document.body.classList.add("light-theme");
-    button.textContent = "🌙 Dark";
-  } else {
-    document.body.classList.remove("light-theme");
-    button.textContent = "☀️ Light";
-  }
+  document.body.classList.toggle(
+    "light-theme",
+    theme === "light"
+  );
+
+  button.textContent =
+    theme === "light" ? "🌙 Dark" : "☀️ Light";
 
   localStorage.setItem("theme", theme);
 }
 
 function toggleTheme() {
-  const isLight = document.body.classList.contains("light-theme");
-  applyTheme(isLight ? "dark" : "light");
+  const currentTheme =
+    document.body.classList.contains("light-theme")
+      ? "light"
+      : "dark";
+
+  applyTheme(currentTheme === "light" ? "dark" : "light");
 }
 
-const savedTheme = localStorage.getItem("theme") || "dark";
-applyTheme(savedTheme);
-  
-  <script>
-"use strict";
-
+applyTheme(localStorage.getItem("theme") || "dark");
+    
+    
 /*
   IMPORTANT:
   Replace SUPABASE_KEY with the project's actual anon/publishable key
