@@ -116,10 +116,88 @@ button, .btn {
       0 0 65px #0066ff;
   }
 }
+/* Theme button */
+.theme-toggle {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 9999;
+  background: #00c9ed;
+  color: #00121b;
+  border: none;
+  border-radius: 30px;
+  padding: 10px 15px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 12px #00d5ff88;
+}
 
+/* Light theme */
+body.light-theme {
+  background: #f4f8ff;
+  color: #17243a;
+}
+
+body.light-theme header {
+  background: #ffffff;
+  border-bottom-color: #008db3;
+}
+
+body.light-theme header h1 {
+  color: #008db3;
+}
+
+body.light-theme nav {
+  background: #e5edf8;
+}
+
+body.light-theme nav a {
+  color: #17243a;
+}
+
+body.light-theme .card {
+  background: #ffffff;
+  border-color: #c7d4e8;
+  color: #17243a;
+}
+
+body.light-theme input,
+body.light-theme textarea,
+body.light-theme select {
+  background: #ffffff;
+  color: #17243a;
+  border-color: #aebed4;
+}
+
+body.light-theme h2 {
+  color: #008db3;
+}
+
+body.light-theme footer {
+  color: #526174;
+}
+
+body.light-theme .muted {
+  color: #526174;
+}
+
+body.light-theme .status {
+  color: #00718f;
+}
+
+body.light-theme .secondary {
+  background: #526174;
+  color: #ffffff;
+  }
+            
 </style>
 </head>
 <body>
+  <button id="themeToggle" class="theme-toggle" onclick="toggleTheme()">
+  ☀️ Light
+  </button>
+  
 <header>
 <img
 src="https://cbqjiowuzfwxarqjnbdv.supabase.co/storage/v1/object/public/app-logos/logo.png.png"
@@ -201,7 +279,29 @@ alt="Deshraj Profile Photo">
 <p>© 2026 All Rights Reserved</p>
 </footer>
 
-<script>
+function applyTheme(theme) {
+  const button = document.getElementById("themeToggle");
+
+  if (theme === "light") {
+    document.body.classList.add("light-theme");
+    button.textContent = "🌙 Dark";
+  } else {
+    document.body.classList.remove("light-theme");
+    button.textContent = "☀️ Light";
+  }
+
+  localStorage.setItem("theme", theme);
+}
+
+function toggleTheme() {
+  const isLight = document.body.classList.contains("light-theme");
+  applyTheme(isLight ? "dark" : "light");
+}
+
+const savedTheme = localStorage.getItem("theme") || "dark";
+applyTheme(savedTheme);
+  
+  <script>
 "use strict";
 
 /*
